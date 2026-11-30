@@ -1,30 +1,164 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="FKv0P22d5lOQfxAP1Flg2JLoqQ4UTKhBWNG2sfT4tWQ"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Simulation and Modeling for Digital Plant Growth Representations. | Mohamed Debbagh </title> <meta name="author" content="Mohamed Debbagh"> <meta name="description" content="This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth."> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="FKv0P22d5lOQfxAP1Flg2JLoqQ4UTKhBWNG2sfT4tWQ"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Simulation and Modeling for Digital Plant Growth Representations. | Mohamed Debbagh </title> <meta name="author" content="Mohamed Debbagh"> <meta name="description" content="This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth."> <meta name="keywords" content="Mohamed Debbagh, McGill, controlled environment agriculture, computer vision, sensor fusion, robotics, plant phenotyping, precision agriculture"> <meta property="og:site_name" content="Mohamed Debbagh"> <meta property="og:type" content="website"> <meta property="og:title" content="Mohamed Debbagh | Simulation and Modeling for Digital Plant Growth Representations."> <meta property="og:url" content="https://mohas95.github.io/lectures/2025/PhDSeminar3/"> <meta property="og:description" content="This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth."> <meta property="og:image" content="https://mohas95.github.io/assets/img/og-image.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Simulation and Modeling for Digital Plant Growth Representations."> <meta name="twitter:description" content="This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth."> <meta name="twitter:image" content="https://mohas95.github.io/assets/img/og-image.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Mohamed Debbagh"
+        },
+        "url": "https://mohas95.github.io/lectures/2025/PhDSeminar3/",
+        "@type": "WebSite",
+        "description": "This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth.",
+        "headline": "Simulation and Modeling for Digital Plant Growth Representations.",
+        
+        "sameAs": ["https://github.com/mohas95","https://orcid.org/0009-0009-4636-1024","https://scholar.google.com/citations?user=fHozot8AAAAJ"],
+        
+        "name": "Mohamed Debbagh",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
     --max-content-width: 1200px;
   }
-</style> <link rel="stylesheet" href="/mohas95.github.io_migration/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/mohas95.github.io_migration/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/mohas95.github.io_migration/assets/img/android-chrome-512x512.png?v=200ebd59810a5a711312d0db478bcbf1"> <link rel="apple-touch-icon" href="/mohas95.github.io_migration/assets/img/android-chrome-512x512.png?v=200ebd59810a5a711312d0db478bcbf1"> <link rel="stylesheet" href="/mohas95.github.io_migration/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://mohas95.github.io/mohas95.github.io_migration/lectures/2025/PhDSeminar3/"> <script src="/mohas95.github.io_migration/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/mohas95.github.io_migration/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/android-chrome-512x512.png?v=200ebd59810a5a711312d0db478bcbf1"> <link rel="apple-touch-icon" href="/assets/img/android-chrome-512x512.png?v=200ebd59810a5a711312d0db478bcbf1"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://mohas95.github.io/lectures/2025/PhDSeminar3/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/mohas95.github.io_migration/"> Mohamed Debbagh </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/mohas95.github.io_migration/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/mohas95.github.io_migration/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/mohas95.github.io_migration/talks/index.html">talks </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">works </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/mohas95.github.io_migration/projects/">projects</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/mohas95.github.io_migration/datasets/">datasets</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/mohas95.github.io_migration/robots/">robots</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/mohas95.github.io_migration/awards/">awards &amp; recognitions </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Simulation and Modeling for Digital Plant Growth Representations.</h1> <p class="post-meta"> Created on January 23, 2025 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2025   ·   <i class="fa-solid fa-hashtag fa-sm"></i> simulation   <i class="fa-solid fa-hashtag fa-sm"></i> 5-minutes-or-less   ·   <i class="fa-solid fa-tag fa-sm"></i> seminar </p> </header> <article class="post-content"> <div id="markdown-content"> <p><strong>Abstract</strong> — Accurate predictions and representations of plant growth patterns in simulated and controlled environments are important for addressing various challenges in plant phenomics research. This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth.</p> <h3 id="presentation">Presentation:</h3> <iframe src="https://www.youtube.com/embed/r-sob8KtdkU?si=UCznmXZGOhwYd4Lm" style="width:100%; aspect-ratio:16/9; border:0;" loading="lazy" allowfullscreen=""></iframe> </div> </article> <br> <hr> <br> If you found this useful, please cite this as: <blockquote> <p>Debbagh, Mohamed (Jan 2025). Simulation and Modeling for Digital Plant Growth Representations.. Mohamed Debbagh. https://mohas95.github.io.</p> </blockquote> <p>or as a BibTeX entry:</p> <div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">debbagh2025simulation-and-modeling-for-digital-plant-growth-representations</span><span class="p">,</span>
+  </script> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.1.0/dist/cookieconsent.css" integrity="sha256-ygRrixsQlBByBZiOcJamh7JByO9fP+/l5UPtKNJmRsE=" crossorigin="anonymous"> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Mohamed Debbagh </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/index.html">talks </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">works </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/">projects</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/datasets/">datasets</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/robots/">robots</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/awards/">awards &amp; recognitions </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Simulation and Modeling for Digital Plant Growth Representations.</h1> <p class="post-meta"> Created on January 23, 2025 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2025   ·   <i class="fa-solid fa-hashtag fa-sm"></i> simulation   <i class="fa-solid fa-hashtag fa-sm"></i> 5-minutes-or-less   ·   <i class="fa-solid fa-tag fa-sm"></i> seminar </p> </header> <article class="post-content"> <div id="markdown-content"> <p><strong>Abstract</strong> — Accurate predictions and representations of plant growth patterns in simulated and controlled environments are important for addressing various challenges in plant phenomics research. This presentation introduces key concepts and modeling paradigms towards developing a simulation framework for digital plant growth.</p> <h3 id="presentation">Presentation:</h3> <iframe src="https://www.youtube.com/embed/r-sob8KtdkU?si=UCznmXZGOhwYd4Lm" style="width:100%; aspect-ratio:16/9; border:0;" loading="lazy" allowfullscreen=""></iframe> </div> </article> <br> <hr> <br> If you found this useful, please cite this as: <blockquote> <p>Debbagh, Mohamed (Jan 2025). Simulation and Modeling for Digital Plant Growth Representations.. Mohamed Debbagh. https://mohas95.github.io.</p> </blockquote> <p>or as a BibTeX entry:</p> <div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">debbagh2025simulation-and-modeling-for-digital-plant-growth-representations</span><span class="p">,</span>
   <span class="na">title</span>   <span class="p">=</span> <span class="s">{Simulation and Modeling for Digital Plant Growth Representations.}</span><span class="p">,</span>
   <span class="na">author</span>  <span class="p">=</span> <span class="s">{Debbagh, Mohamed}</span><span class="p">,</span><span class="na">journal</span> <span class="p">=</span> <span class="s">{Mohamed Debbagh}</span><span class="p">,</span>
   <span class="na">year</span>    <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
   <span class="na">month</span>   <span class="p">=</span> <span class="s">{Jan}</span><span class="p">,</span>
   <span class="na">url</span>     <span class="p">=</span> <span class="s">{https://mohas95.github.io/lectures/2025/PhDSeminar3/}</span>
 <span class="p">}</span>
-</code></pre></div></div> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2026/B21Showcase2026/">(MILA/Building 21 BLUE Fellowship Showcase) Future Building - Imagining Ethical AI Alignment Applied to Agricultural Autonomy</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2025/CFIA/">(Canadian Food Inspection Agency) AI Systems in Controlled Environment Agriculture</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2025/googletalk/">(Google/Alphabet Modeling Talk Series) Predictive Pattern Recognition of Plant Growth Traits in Simulated and Controlled Environments</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2023/IntroCV/">Introduction to Computational Photography and Computer Vision</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2023/roboticsbasics/">Introductory Robotics Tutorials</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2023/capacitorsinductors/">Capacitors/ Inductors</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2023/PhDSeminar1/">Conditional Generative Models for Implicit Plant Growth modeling.</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2023/NeRF/">Neural Radiance Fields (NeRFs): A Review and Some Recent Developments.</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/mohas95.github.io_migration/lectures/2023/CRF/">Conditional Random Fields for Image Analysis</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Mohamed Debbagh. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+</code></pre></div></div> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2026/B21Showcase2026/">(MILA/Building 21 BLUE Fellowship Showcase) Future Building - Imagining Ethical AI Alignment Applied to Agricultural Autonomy</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2025/CFIA/">(Canadian Food Inspection Agency) AI Systems in Controlled Environment Agriculture</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2025/googletalk/">(Google/Alphabet Modeling Talk Series) Predictive Pattern Recognition of Plant Growth Traits in Simulated and Controlled Environments</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2023/IntroCV/">Introduction to Computational Photography and Computer Vision</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2023/roboticsbasics/">Introductory Robotics Tutorials</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2023/capacitorsinductors/">Capacitors/ Inductors</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2023/PhDSeminar1/">Conditional Generative Models for Implicit Plant Growth modeling.</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2023/NeRF/">Neural Radiance Fields (NeRFs): A Review and Some Recent Developments.</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/lectures/2023/CRF/">Conditional Random Fields for Image Analysis</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Mohamed Debbagh. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
-</script> <script src="/mohas95.github.io_migration/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/mohas95.github.io_migration/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/mohas95.github.io_migration/assets/al_math/js/mathjax-setup.js"></script> <script src="/mohas95.github.io_migration/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/mohas95.github.io_migration/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/mohas95.github.io_migration/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/mohas95.github.io_migration/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/mohas95.github.io_migration/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-C4YR61JVD8"></script> <script>
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.1.0/dist/cookieconsent.umd.js" integrity="sha256-vG4vLmOB/AJbJ6awr7Wg4fxonG+fxAp4cIrbIFTvRXU=" crossorigin="anonymous"></script> <script defer src="/assets/al_cookie/js/cookie-theme-sync.js"></script> <script>
+window.dataLayer = window.dataLayer || [];
+
+if (typeof window.gtag !== "function") {
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+}
+
+var gtag = window.gtag;
+gtag("consent", "default", {
+  ad_storage: "denied",
+  analytics_storage: "denied",
+  functionality_storage: "denied",
+  personalization_storage: "denied",
+});
+
+var cookieConsentRetryCount = 0;
+var COOKIE_CONSENT_MAX_RETRIES = 50;
+
+function initializeCookieConsent() {
+  if (!window.CookieConsent) {
+    if (cookieConsentRetryCount++ < COOKIE_CONSENT_MAX_RETRIES) {
+      setTimeout(initializeCookieConsent, 100);
+    } else {
+      console.error("CookieConsent library failed to load");
+    }
+    return;
+  }
+
+  window.CookieConsent.run({
+    categories: {
+      necessary: {
+        enabled: true,
+        readOnly: true,
+      },
+      analytics: {},
+    },
+    language: {
+      default: "en",
+      translations: {
+        en: {
+          consentModal: {
+            title: "We use cookies",
+            description:
+              'This website uses cookies to improve your experience and analyze site traffic. By clicking "Accept all", you consent to our use of cookies.',
+            acceptAllBtn: "Accept all",
+            acceptNecessaryBtn: "Reject all",
+            showPreferencesBtn: "Manage Individual preferences",
+          },
+          preferencesModal: {
+            title: "Manage cookie preferences",
+            acceptAllBtn: "Accept all",
+            acceptNecessaryBtn: "Reject all",
+            savePreferencesBtn: "Accept current selection",
+            closeIconLabel: "Close modal",
+            sections: [
+              {
+                title: "Cookie usage",
+                description:
+                  "We use cookies to ensure the basic functionalities of the website and to enhance your online experience. You can choose for each category to opt-in/out whenever you want.",
+              },
+              {
+                title: "Strictly Necessary cookies",
+                description:
+                  "These cookies are essential for the proper functioning of the website. Without these cookies, the website would not work properly.",
+                linkedCategory: "necessary",
+              },
+              {
+                title: "Analytics cookies",
+                description:
+                  "These cookies allow us to measure traffic and analyze your behavior to improve our service.",
+                linkedCategory: "analytics",
+              },
+              {
+                title: "More information",
+                description:
+                  'For any queries in relation to our policy on cookies and your choices, please <a class="cc-link" href="https://mohas95.github.io/#contact">contact us</a>.',
+              },
+            ],
+          },
+        },
+      },
+    },
+    onFirstConsent: function (consentData) {
+      updateConsentMode(consentData);
+    },
+    onChange: function (consentData) {
+      updateConsentMode(consentData);
+    },
+  });
+
+  function updateConsentMode(consentData) {
+    var categories = consentData.categories || consentData;
+
+    if (!categories || typeof categories !== "object") {
+      console.warn("Invalid consent data structure:", consentData);
+      return;
+    }
+
+    gtag("consent", "update", {
+      analytics_storage: categories.analytics ? "granted" : "denied",
+      ad_storage: "denied",
+      functionality_storage: "denied",
+      personalization_storage: "denied",
+    });
+
+    if (categories.analytics) {
+      console.debug("Analytics consent granted; tracking enabled for configured providers.");
+    } else {
+      console.debug("Analytics consent denied; tracking remains blocked.");
+    }
+  }
+}
+
+initializeCookieConsent();
+
+</script> <script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-C4YR61JVD8"></script> <script type="text/plain" data-category="analytics">
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
   }
   gtag("js", new Date());
   gtag("config", "G-C4YR61JVD8");
-</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/mohas95.github.io_migration/assets/al_img_tools/js/zoom.js"></script> <script defer src="/mohas95.github.io_migration/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
     addBackToTop();
-  </script> <script type="module" src="/mohas95.github.io_migration/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/mohas95.github.io_migration/assets/al_search/js/search-setup.js"></script> <script>
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
 // get the ninja-keys element
 const ninja = document.querySelector('ninja-keys');
 
@@ -34,49 +168,49 @@ ninja.data = [{
     title: "about",
     section: "Navigation",
     handler: () => {
-      window.location.href = "/mohas95.github.io_migration/";
+      window.location.href = "/";
     },
   },{id: "nav-publications",
           title: "publications",
           description: "A select list of my publications showcasing relevant research.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/mohas95.github.io_migration/publications/";
+            window.location.href = "/publications/";
           },
         },{id: "nav-talks",
           title: "talks",
           description: "",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/mohas95.github.io_migration/talks/index.html";
+            window.location.href = "/talks/index.html";
           },
         },{id: "dropdown-projects",
               title: "projects",
               description: "",
               section: "Dropdown",
               handler: () => {
-                window.location.href = "/mohas95.github.io_migration/projects/";
+                window.location.href = "/projects/";
               },
             },{id: "dropdown-datasets",
               title: "datasets",
               description: "",
               section: "Dropdown",
               handler: () => {
-                window.location.href = "/mohas95.github.io_migration/datasets/";
+                window.location.href = "/datasets/";
               },
             },{id: "dropdown-robots",
               title: "robots",
               description: "",
               section: "Dropdown",
               handler: () => {
-                window.location.href = "/mohas95.github.io_migration/robots/";
+                window.location.href = "/robots/";
               },
             },{id: "nav-awards-amp-recognitions",
           title: "awards & recognitions",
           description: "Awards, fellowships, and grants, along with certificates and professional memberships.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/mohas95.github.io_migration/awards/";
+            window.location.href = "/awards/";
           },
         },{id: "post-mila-building-21-blue-fellowship-showcase-future-building-imagining-ethical-ai-alignment-applied-to-agricultural-autonomy",
         
@@ -86,7 +220,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2026/B21Showcase2026/";
+            window.location.href = "/lectures/2026/B21Showcase2026/";
           
         },
       },{id: "post-canadian-food-inspection-agency-ai-systems-in-controlled-environment-agriculture",
@@ -97,7 +231,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2025/CFIA/";
+            window.location.href = "/lectures/2025/CFIA/";
           
         },
       },{id: "post-google-alphabet-modeling-talk-series-predictive-pattern-recognition-of-plant-growth-traits-in-simulated-and-controlled-environments",
@@ -108,7 +242,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2025/googletalk/";
+            window.location.href = "/lectures/2025/googletalk/";
           
         },
       },{id: "post-simulation-and-modeling-for-digital-plant-growth-representations",
@@ -119,7 +253,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2025/PhDSeminar3/";
+            window.location.href = "/lectures/2025/PhDSeminar3/";
           
         },
       },{id: "post-introduction-to-computational-photography-and-computer-vision",
@@ -130,7 +264,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2023/IntroCV/";
+            window.location.href = "/lectures/2023/IntroCV/";
           
         },
       },{id: "post-introductory-robotics-tutorials",
@@ -141,7 +275,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2023/roboticsbasics/";
+            window.location.href = "/lectures/2023/roboticsbasics/";
           
         },
       },{id: "post-capacitors-inductors",
@@ -152,7 +286,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2023/capacitorsinductors/";
+            window.location.href = "/lectures/2023/capacitorsinductors/";
           
         },
       },{id: "post-conditional-generative-models-for-implicit-plant-growth-modeling",
@@ -163,7 +297,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2023/PhDSeminar1/";
+            window.location.href = "/lectures/2023/PhDSeminar1/";
           
         },
       },{id: "post-neural-radiance-fields-nerfs-a-review-and-some-recent-developments",
@@ -174,7 +308,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2023/NeRF/";
+            window.location.href = "/lectures/2023/NeRF/";
           
         },
       },{id: "post-conditional-random-fields-for-image-analysis",
@@ -185,14 +319,14 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/mohas95.github.io_migration/lectures/2023/CRF/";
+            window.location.href = "/lectures/2023/CRF/";
           
         },
       },{id: "books-the-godfather",
           title: 'The Godfather',
           description: "",
           section: "Books",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/books/the_godfather/";
+              window.location.href = "/books/the_godfather/";
             },},{id: "news-hello-world-sparkles-smile",
           title: 'Hello World! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
           description: "",
@@ -212,62 +346,62 @@ ninja.data = [{
           title: 'Atmino',
           description: "Pico-based environmental monitoring system.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/Atmino/";
+              window.location.href = "/projects/Atmino/";
             },},{id: "projects-cotton-rover",
           title: 'Cotton Rover',
           description: "An autonomous robot for cotton harvesting, built for the ASABE student robotics competition.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/robots/CottonRover/";
+              window.location.href = "/robots/CottonRover/";
             },},{id: "projects-berr-e",
           title: 'BERR-E',
           description: "Agricultural robot.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/robots/BERRE/";
+              window.location.href = "/robots/BERRE/";
             },},{id: "projects-hortis",
           title: 'HORTIS',
           description: "Horticultural Observation and Robotics Testbed for Intelligent Systems, an open-source semi-autonomous robotics platform for indoor plant cultivation and multimodal plant-growth datasets.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/HORTIS/";
+              window.location.href = "/projects/HORTIS/";
             },},{id: "projects-kiichigo-motion-firmware",
           title: 'Kiichigo Motion Firmware',
           description: "Stepper motor motion firmware for RP2040-based microcontrollers (Raspberry Pi Pico). A user-friendly library that abstracts stepper control for major drivers, with simple motion planning for synchronous multi-axis machines such as CNCs or 3D printers, and G-code compatibility.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/KiichigoFirmware/";
+              window.location.href = "/projects/KiichigoFirmware/";
             },},{id: "projects-nutrino",
           title: 'Nutrino',
           description: "Pico-based nutrient monitoring system.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/Nutrino/";
+              window.location.href = "/projects/Nutrino/";
             },},{id: "projects-pico-captive-connect",
           title: 'Pico Captive Connect',
           description: "Captive portal and network provisioning for the Raspberry Pi Pico W / Pico 2 W. Brings up a Wi-Fi access point for configuration, saves credentials to flash, connects to a Wi-Fi network (STA mode), and publishes to an MQTT broker.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/lib_pico_captive_connect/";
+              window.location.href = "/projects/lib_pico_captive_connect/";
             },},{id: "projects-pico-common-sensors",
           title: 'Pico Common Sensors',
           description: "A library for interfacing many off-the-shelf sensors, usually only available for the Arduino platform, with the Raspberry Pi Pico.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/lib_pico_common_sensors/";
+              window.location.href = "/projects/lib_pico_common_sensors/";
             },},{id: "projects-campi-server",
           title: 'CamPi Server',
           description: "A simple Flask + OpenCV server for streaming video and accessing camera frames from standard V4L2 USB cameras and Luxonis DepthAI cameras on a Raspberry Pi (or any Linux/Debian system).",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/pi_cam_server/";
+              window.location.href = "/projects/pi_cam_server/";
             },},{id: "projects-wipi-network-gateway-and-web-portal",
           title: 'WIPI Network Gateway and Web Portal',
           description: "A lightweight gateway that shares a Raspberry Pi's wireless connection through its Ethernet port, giving internet access to routers, especially for IoT projects without administrative access to network IT.",
           section: "Projects",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/projects/wipi/";
+              window.location.href = "/projects/wipi/";
             },},{id: "teachings-data-science-fundamentals",
           title: 'Data Science Fundamentals',
           description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
           section: "Teachings",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/teachings/data-science-fundamentals/";
+              window.location.href = "/teachings/data-science-fundamentals/";
             },},{id: "teachings-introduction-to-machine-learning",
           title: 'Introduction to Machine Learning',
           description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
           section: "Teachings",handler: () => {
-              window.location.href = "/mohas95.github.io_migration/teachings/introduction-to-machine-learning/";
+              window.location.href = "/teachings/introduction-to-machine-learning/";
             },},{
         id: 'social-email',
         title: 'email',
@@ -324,4 +458,4 @@ ninja.data = [{
       },
     },];
 
-</script> <script src="/mohas95.github.io_migration/assets/al_search/js/shortcut-key.js"></script> </body> </html>
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>

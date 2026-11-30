@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://mohas95.github.io/mohas95.github.io_migration/sitemap.xml
+Sitemap: https://mohas95.github.io/sitemap.xml
