@@ -5,6 +5,10 @@
   url: https://www.sciencedirect.com/journal/plant-phenomics
   color: "#2e7d32"
 
+"COMPAG":
+  url: https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture
+  color: "#00695c"
+
 "ESWA":
   url: https://www.sciencedirect.com/journal/expert-systems-with-applications
   color: "#e9711c"

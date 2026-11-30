@@ -274,6 +274,18 @@ built from the paper PDF (arXiv 2405.14796v3) and the [GitHub repo](https://gith
 - `_bibliography/papers.bib`: `Debbagh2024Generative` gained `code=` (GitHub) and `website=` (this page), so the publications entry shows
   **Code** and **Website** buttons.
 
+### Publication update, 2026-11-30
+
+- `_bibliography/papers.bib`: the chickpea-pod SAM paper went from preprint to published in _Computers and Electronics in Agriculture_ 251,
+  111968 (1 September 2026), DOI `10.1016/j.compag.2026.111968`.
+  - Key renamed `jiang2025adapting` → `jiang2026adapting`. `abbr` changed `PREPRINT` → `COMPAG`. Added `journal`, `volume`, `pages`,
+    `issn` and `url` (ScienceDirect), and replaced the arXiv DOI with the journal DOI.
+  - Kept `arxiv={2509.25805}` (arXiv button) and the same `google_scholar_id`, so the citation badge keeps working.
+  - Title uses the journal's capitalization.
+  - **Abstract still the arXiv v1 text**: the published abstract was revised (for example, it reports 4.62% trainable parameters, where
+    arXiv v1 says 4.26%). Replace it with the journal abstract.
+- `_data/venues.yml`: added a `COMPAG` badge that links to the journal.
+
 ### Assets
 
 - `assets/img/pro_pic.jpg`: profile photo, copied from the old site.
@@ -300,6 +312,7 @@ This is still in the repo, and some of it is **still published on the live site*
 
 ## Open decisions
 
+- Replace the arXiv abstract of `jiang2026adapting` in `papers.bib` with the published journal abstract.
 - `apple_touch_icon` (needs a 180×180 PNG).
 - Citation auto-deploy: add a `PAT` secret and uncomment `token: ${{ secrets.PAT }}` in `.github/workflows/update-citations.yml`.
 - Paper missing from `papers.bib`: "Development of a low-cost wireless sensor network for passive in situ measurement of soil greenhouse gas emissions" (on Google Scholar, 6 citations).
