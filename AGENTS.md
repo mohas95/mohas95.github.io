@@ -1,5 +1,9 @@
 # Agent Guidelines for al-folio (v1.x)
 
+> **Site note:** this repo is Mohamed Debbagh's personal website built from the al-folio template, **not** the al-folio starter. Before
+> changing anything, read [`SITE_AGENTS.md`](SITE_AGENTS.md); its rules override this file where they conflict. **Every change must be logged
+> in [`CHANGES.md`](CHANGES.md).**
+
 **This file is the authoritative entry point for coding agents working in this repo.** Read it before making any change. It is intentionally short and tool-neutral; it links to the one place each longer-form fact lives.
 
 `al-folio` v1.x is a **thin Jekyll starter, not a theme**. This repo owns starter wiring, example content, docs, and cross-plugin tests. All runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).

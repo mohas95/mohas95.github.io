@@ -4,16 +4,17 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 
 ## Baseline
 
-| Item                       | Value                                                                         |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| Created from               | al-folio template ("Use this template"), 2026-11-29                           |
-| Upstream commit            | `alshedivat/al-folio@e5f84cc` (main, 2026-11-23)                              |
-| This repo's initial commit | `914d522`                                                                     |
-| `al_folio_core` pin        | `1.0.15` (see `Gemfile` for all plugin pins)                                  |
-| Previous site              | `mohas95/mohas95.github.io` (al-folio v0.x, around v0.13.4), kept as a backup |
+| Item                       | Value                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| Created from               | al-folio template ("Use this template"), 2026-11-29                               |
+| Upstream commit            | `alshedivat/al-folio@e5f84cc` (main, 2026-11-23)                                  |
+| This repo's initial commit | `914d522`                                                                         |
+| `al_folio_core` pin        | `1.0.15` (see `Gemfile` for all plugin pins)                                      |
+| Previous site              | `mohas95/mohas95.github.io-old` (al-folio v0.x, around v0.13.4), kept as a backup |
 
 ## How to use this file
 
+- **Coding agents** (Claude, Copilot, Codex, etc.) are told to keep this file up to date by [`SITE_AGENTS.md`](SITE_AGENTS.md), which `AGENTS.md` points to.
 - Add an entry whenever you change a **starter file**: `_config.yml`, `Gemfile`, `.github/workflows/*`, `docker-compose*.yml`, `Dockerfile`, `bin/*`.
 - Add an entry whenever you add a **local override** of a gem-owned file (`_includes/`, `_layouts/`, `_sass/`). Also run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml`.
 - Content changes (posts, projects, news, papers) don't need entries, because those files are always yours. The migration is recorded under _Content migrated_ for reference.
@@ -28,13 +29,20 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 - **2026-11-29** (`bd15f40`): changed `ruby-version: "3.3.5"` to `"3.3"`. GitHub's `ubuntu-26.04` runner only provides the latest patch of each Ruby series, so the deploy job failed with 3.3.5.
   - _On upstream update:_ keep `"3.3"`, or a newer series if upstream moves on. Don't go back to an exact patch version.
 
+### `AGENTS.md`
+
+- **2026-11-29**: added a short "Site note" block under the title. It says this is a personal site, sends agents to `SITE_AGENTS.md`, and
+  requires every change to be logged here. `CLAUDE.md` imports `AGENTS.md`, and `.github/copilot-instructions.md` points to it, so the note
+  reaches Claude, Copilot and Codex.
+  - _On upstream update:_ take the upstream `AGENTS.md`, then put the Site note block back under the title.
+
 ### `_config.yml`
 
 - **2026-11-29** (`df421ac`): site identity, and `url`/`baseurl` for the test repo.
   - `title: Mohamed Debbagh` (changed from `Mohamed Debbagh Portfolio` in a local edit)
   - `first_name: Mohamed`, `middle_name:` (empty), `last_name: Debbagh`
   - `url: https://mohas95.github.io`
-  - `baseurl: /mohas95.github.io_migration`. **Temporary**: set it back to empty after renaming this repo to `mohas95.github.io`.
+  - `baseurl: /mohas95.github.io_migration` while testing; **cleared to empty on 2026-11-29** when the repo was renamed to `mohas95.github.io` (`7efc3c2`). Don't set it to `/`: that produces `//assets/...` links and breaks the site.
 
 - **2026-11-29**: ported settings from the old site's `_config.yml`.
   - `contact_note`: "The best way to reach me is through email."
@@ -48,13 +56,13 @@ This file lists every way this site differs from the upstream [al-folio](https:/
   - `external_sources: []` (removed the al-folio demo Medium/Google feeds)
   - `display_tags` and `display_categories` set to the old site's values (later normalized; see the talks entry below)
   - `scholar.last_name: [Debbagh]`, `first_name: [Mohamed, M.]`. **Fix**: the old site still had `Einstein`, so your name was never highlighted in the publication list.
-  - `exclude`: added `CHANGES.md` so this file isn't published on the site
+  - `exclude`: added `CHANGES.md` so this file isn't published on the site (and `SITE_AGENTS.md`, added on 2026-11-29)
   - **2026-11-29**: `scholar.first_name` now also includes `M` (no period), so papers that list you as "Debbagh, M" highlight your name too.
 - **2026-11-29**: talks URLs set back to the old site's, so existing links and search results keep working.
   - `permalink: /lectures/:year/:title/` (was `/blog/...`)
   - `jekyll-archives` posts year/tag/category archives now live under `/lectures/...`
   - `display_tags`: `simulation, computer-vision, robotics, electronics, perspectives, 5-minutes-or-less`, and `display_categories`: `talks, seminar, course-lecture, full-course`. All lowercase now, to match the posts. The old site mixed `Talks`/`talks` and `Course-lecture`/`course-lecture`, so some category links didn't match their posts. Removed `conference-presentation`, which no post used.
-  - **Not ported yet** (waiting on decisions): the `datasets`/`robotfleet` collections and the old `exclude` entries for hidden pages.
+  - **Not ported, by decision**: the `datasets`/`robotfleet` collections (works uses `_projects` categories instead) and the old `exclude` entries for hidden pages (handled by the demo cleanup).
 
 - **2026-11-29**: turned on v1 features.
   - **Link previews and SEO:** `serve_og_meta: true` and `serve_schema_org: true` add Open Graph/Twitter card tags and Schema.org data. `og_image: /assets/img/og-image.jpg` points to a **new** 1200×630 preview card (photo, name, title, focus, URL in the theme colour), generated with Pillow.
@@ -91,6 +99,23 @@ These are starter example pages that have been changed. On an upstream update, k
 
 - **2026-11-29**: `citations.yml` replaced. It held al-folio's demo data (Einstein's Google Scholar profile, about 1,000 papers). Scholar article IDs repeat across different people's profiles, so your publication badges were showing his citation counts. It's now seeded by hand with your 9 papers' counts from your Scholar profile (`fHozot8AAAAJ`) on 2026-11-29.
   - Kept up to date by the starter workflow `.github/workflows/update-citations.yml` (Mon/Wed/Fri), which runs `bin/update_scholar_citations.py` using `scholar_userid` from `socials.yml`. It only runs on the default branch, and Google Scholar sometimes blocks GitHub's servers. If counts go stale, run the script locally (`pip install -r requirements.txt`).
+
+## Site-specific files
+
+- **2026-11-29**: `SITE_AGENTS.md` (**new**): rules for coding agents working on this site. They cover logging every change here, where
+  site rules differ from the al-folio starter rules (overrides allowed, `baseurl`), and the content conventions for talks, works, news,
+  awards, gallery, video and GIF encoding. The file is excluded from the Jekyll build.
+
+## GitHub repository settings
+
+Changes made in the GitHub web UI. No files changed, so there's nothing to merge on upstream updates.
+
+- **2026-11-29**: disabled the **Lighthouse Badger** workflow (Actions → Disable workflow). It was configured for al-folio's demo site and
+  needs a `LIGHTHOUSE_BADGER_TOKEN`, so it failed after every Pages build. Check scores manually with PageSpeed Insights instead.
+- **2026-11-29**: disabled the **Update TOCs** workflow. It regenerates TOCs in al-folio's own docs, and on this repo it only reformatted
+  `CHANGES.md` and auto-committed to `main`, which caused rejected pushes.
+- Still enabled, and expected to show results: **Deploy**, **Update Google Scholar Citations**, **Prettier** (fails if files aren't
+  Prettier-formatted, but doesn't block deploys), **axe** (accessibility), **CodeQL**, **upgrade-check**.
 
 ## Local overrides of gem-owned files
 
@@ -272,5 +297,6 @@ This is still in the repo, and some of it is **still published on the live site*
 - [ ] Write real content for Atmino, Nutrino and BERR-E
 - [ ] Run the overrides audit once and commit `.al-folio-overrides.yml`
 - [ ] Remove the remaining demo content (see above)
-- [ ] Test locally with `docker compose up`, and commit on the `migrate` branch
-- [ ] Rename repos: old site to `mohas95.github.io-old` (disable its Pages), this repo to `mohas95.github.io`, then clear `baseurl` in `_config.yml`
+- [x] Test locally, commit and push
+- [x] Rename repos (old site to `mohas95.github.io-old`, this repo to `mohas95.github.io`) and clear `baseurl`; live since 2026-11-29 (`7efc3c2`)
+- [ ] Turn off GitHub Pages on `mohas95.github.io-old`: it still publishes the old site at `https://mohas95.github.io/mohas95.github.io-old/`

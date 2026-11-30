@@ -222,6 +222,7 @@ exclude:
   - al-folio-upgrade-report.md
   - bin/
   - CHANGES.md
+  - SITE_AGENTS.md
   - CLAUDE.md
   - Dockerfile
   - docker-compose.yml
