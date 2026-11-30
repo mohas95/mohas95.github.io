@@ -255,6 +255,25 @@ The placeholder was replaced with a redesigned page. Same URL (`/awards/`), same
     - **For future GIF card images:** re-encode with `ffmpeg -i in.gif -vf "scale=320:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse" -gifflags -offsetting-transdiff out.gif`.
     - `publication_preview/01.gif` was left as the original. The publications page shows it directly (`avoid_scaling`), so the conversion doesn't matter there, and a full-frame version would be 9.6 MB.
 
+### New project: SI-PGS (`_projects/SI-PGS.md`), 2026-11-29
+
+A research project page for the ANNPR 2024 paper _Generative Plant Growth Simulation from Sequence-Informed Environmental Conditions_,
+built from the paper PDF (arXiv 2405.14796v3) and the [GitHub repo](https://github.com/mohas95/Sequence-Informed-Plant-Growth-Simulation).
+
+- `category: research`, `importance: 2` (after HORTIS), URL `/projects/SI-PGS/`, `github:` icon on the card, sidebar TOC.
+- **Layout**: a research-paper header (title, linked authors, affiliations, venue, and Paper/arXiv/Code/BibTeX buttons), then a teaser
+  video, abstract, motivation, method (with figures), dataset, results table (Table 1), key findings, supplemental video, code, citation
+  and acknowledgements. Scoped CSS (`.rp-*`) that works in dark mode. The page text paraphrases and summarizes the paper; the numbers come
+  from Table 1.
+- **Assets** in `assets/img/projects/sipgs/`:
+  - `fig1.jpg`, `fig2.jpg`, `fig3.jpg`, `fig4.jpg`: Figures 1–4 cropped from the PDF, rendered at 216 dpi with `pdftoppm`
+  - `s1-outputs.mp4` and `s2-beta.mp4`: the repo's Fig. S1/S2 GIFs (79 MB and 21 MB) converted to H.264 (8.2 MB and 2.2 MB), with
+    `s1-poster.jpg` and `s2-poster.jpg` posters
+  - `sipgs-card.gif`: the card animation (SI-PGS β = 0.90 panel from Fig. S1, every 8th frame, 280px, 96 colours, full frames,
+    3.2 MB)
+- `_bibliography/papers.bib`: `Debbagh2024Generative` gained `code=` (GitHub) and `website=` (this page), so the publications entry shows
+  **Code** and **Website** buttons.
+
 ### Assets
 
 - `assets/img/pro_pic.jpg`: profile photo, copied from the old site.
@@ -297,6 +316,7 @@ This is still in the repo, and some of it is **still published on the live site*
 - [x] News
 - [x] Awards & recognitions
 - [x] Projects, datasets, robots (single `_projects` collection with categories)
+- [x] SI-PGS research project page
 - [ ] Write real content for Atmino, Nutrino and BERR-E
 - [ ] Run the overrides audit once and commit `.al-folio-overrides.yml`
 - [ ] Remove the remaining demo content (see above)
