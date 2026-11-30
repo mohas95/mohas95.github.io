@@ -90,7 +90,9 @@ I am currently a Ph.D. candidate in the Department of Bioresource Engineering at
     <h5>Computer Vision, Sensor Fusion &amp; Robotics</h5>
     <ul>
       <li>Quantitative trait extraction (plant phenotyping)</li>
+      <li>Multimodal representation learning</li>
       <li><em>In silico</em> growth simulation and probabilistic modeling</li>
+      <li>World models for plant growth and robotic systems</li>
       <li>Control systems and optimization algorithms</li>
     </ul>
   </div>

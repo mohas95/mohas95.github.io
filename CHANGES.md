@@ -16,7 +16,7 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 
 - Add an entry whenever you change a **starter file**: `_config.yml`, `Gemfile`, `.github/workflows/*`, `docker-compose*.yml`, `Dockerfile`, `bin/*`.
 - Add an entry whenever you add a **local override** of a gem-owned file (`_includes/`, `_layouts/`, `_sass/`). Also run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml`.
-- You don't need to log content changes (posts, projects, news, papers). Those are always yours.
+- Content changes (posts, projects, news, papers) don't need entries, because those files are always yours. The migration is recorded under *Content migrated* for reference.
 - When updating from upstream, files listed under **Starter files changed** need a manual merge. Every other starter file can take the upstream version as is.
 
 ---
@@ -31,7 +31,7 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 ### `_config.yml`
 
 - **2026-11-29** (`df421ac`): site identity, and `url`/`baseurl` for the test repo.
-  - `title: Mohamed Debbagh` (uncommitted local edit; it was `Mohamed Debbagh Portfolio`)
+  - `title: Mohamed Debbagh` (changed from `Mohamed Debbagh Portfolio` in a local edit)
   - `first_name: Mohamed`, `middle_name:` (empty), `last_name: Debbagh`
   - `url: https://mohas95.github.io`
   - `baseurl: /mohas95.github.io_migration`. **Temporary**: set it back to empty after renaming this repo to `mohas95.github.io`.
@@ -46,7 +46,7 @@ This file lists every way this site differs from the upstream [al-folio](https:/
   - `google_site_verification: FKv0P22d5lOQfxAP1Flg2JLoqQ4UTKhBWNG2sfT4tWQ`, `enable_google_verification: true`
   - `blog_name: Featured lectures/talks`, `blog_description: a selection of lectures, talks, presentations and teaching materials`
   - `external_sources: []` (removed the al-folio demo Medium/Google feeds)
-  - `display_tags` and `display_categories` set to the old site's values
+  - `display_tags` and `display_categories` set to the old site's values (later normalized; see the talks entry below)
   - `scholar.last_name: [Debbagh]`, `first_name: [Mohamed, M.]`. **Fix**: the old site still had `Einstein`, so your name was never highlighted in the publication list.
   - `exclude`: added `CHANGES.md` so this file isn't published on the site
   - **2026-11-29**: `scholar.first_name` now also includes `M` (no period), so papers that list you as "Debbagh, M" highlight your name too.
@@ -54,7 +54,7 @@ This file lists every way this site differs from the upstream [al-folio](https:/
   - `permalink: /lectures/:year/:title/` (was `/blog/...`)
   - `jekyll-archives` posts year/tag/category archives now live under `/lectures/...`
   - `display_tags`: `simulation, computer-vision, robotics, electronics, perspectives, 5-minutes-or-less`, and `display_categories`: `talks, seminar, course-lecture, full-course`. All lowercase now, to match the posts. The old site mixed `Talks`/`talks` and `Course-lecture`/`course-lecture`, so some category links didn't match their posts. Removed `conference-presentation`, which no post used.
-  - **Not ported yet** (waiting on decisions): the `datasets`/`robotfleet` collections, `imagemagick.input_directories: assets/certificates/`, and the old `exclude` entries for hidden pages.
+  - **Not ported yet** (waiting on decisions): the `datasets`/`robotfleet` collections and the old `exclude` entries for hidden pages.
 
 ## Navigation and pages (`_pages/`)
 
@@ -62,13 +62,14 @@ These are starter example pages that have been changed. On an upstream update, k
 
 - **2026-11-29**: simplified the nav bar to **about · publications · talks · works ▾ (projects / datasets / robots) · awards & recognitions**.
   - `publications.md`: `nav_order: 1` (was 2)
-  - `blog.md`: renamed to the **talks** page: `title: talks`, `permalink: /talks/`, `nav_order: 2`. The filename is still `blog.md`. Post URLs and tag/category/year archive links still use `/blog/...` (set by `permalink` and `jekyll-archives` in `_config.yml`). Change them together later if wanted.
+  - `blog.md`: renamed to the **talks** page: `title: talks`, `permalink: /talks/`, `nav_order: 2`. The filename is still `blog.md`.
   - **2026-11-29**: `blog.md` (talks page): the tag, category and year links in the page body now point to `/lectures/...` instead of `/blog/...`, to match the permalink change.
   - `dropdown.md`: became the **works** menu: `title: works`, `nav_order: 3`, children projects (`/projects/`), datasets (`/datasets/`), robots (`/robots/`), separated by dividers.
   - `projects.md`: `nav: false` (now only reachable through the works menu)
-  - `datasets.md`: **new** placeholder page at `/datasets/`, `nav: false`
-  - `robots.md`: **new** placeholder page at `/robots/`, `nav: false`
-  - `recognitions.md`: **new** placeholder page **awards & recognitions** at `/awards/`, `nav: true`, `nav_order: 4`. It uses the same filename and URL as the old site, so old links keep working.
+  - `datasets.md`: **new** page at `/datasets/`, `nav: false`. It lists `_projects` entries with `category: datasets` (see *Works*).
+  - `robots.md`: **new** page at `/robots/`, `nav: false`. It lists `_projects` entries with `category: robots` (see *Works*).
+  - **2026-11-29**: `projects.md`: `display_categories: [research, open-source hardware, software libraries, utility software]`, and the old description restored. The body is the upstream v1 template.
+  - `recognitions.md`: placeholder at first, now the full page (see *Content migrated*) **awards & recognitions** at `/awards/`, `nav: true`, `nav_order: 4`. It uses the same filename and URL as the old site, so old links keep working.
   - Hidden from the nav (`nav: false`), files kept for now: `cv.md`, `profiles.md` (people), `repositories.md`, `teaching.md`. `books.md` and `plugins.md` were already hidden.
 
 ## Data files (`_data/`)
@@ -87,7 +88,15 @@ These are starter example pages that have been changed. On an upstream update, k
 
 ## Local overrides of gem-owned files
 
-_None yet._
+These files shadow the same path in a gem, so your copy wins. **After every `bundle update`**, run `bundle exec al-folio upgrade overrides audit`. If an override is flagged stale, compare it with `… overrides diff <path>`, re-apply the change below to the new upstream version, then run `… overrides accept <path>`.
+
+### `_includes/header.liquid` (from `al_folio_core` 1.0.15)
+
+- **2026-11-29**: removed the "ctrl k" text from the search button in the nav bar, keeping only the magnifying-glass icon. The `Ctrl+K` shortcut still works.
+  - The only change from upstream, on one line:
+    `<span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>` → `<span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></span>`
+  - Your old v0 site had made the same change.
+  - **To do**: run `bundle exec al-folio upgrade overrides audit` once (inside Docker: `docker compose run --rm jekyll bundle exec al-folio upgrade overrides audit`) and commit the `.al-folio-overrides.yml` it creates.
 
 ## Content migrated from the old site
 
@@ -106,8 +115,9 @@ Ported from the old site and cleaned up. The text is the same apart from light g
     - The email copy button toggled `fa-copy`, but the icon was `fa-clone`, so it never changed.
     - The autoplay interval was inconsistent (20 s at first, 8 s after toggling).
 - **2026-11-29**: added **MycoNurseries** (https://www.myconurseries.org/) to the industry affiliations as the second entry, after Ferme d'Hiver, with the `fa-duotone fa-light fa-mushroom` icon.
+- **2026-11-29**: research interests, Computer Vision, Sensor Fusion & Robotics column: added "Multimodal representation learning" and "World models for plant growth and robotic systems".
 - **Font Awesome Pro kit** (`kit.fontawesome.com/32bbae1131.js`): loaded from a `<script>` at the top of the page content instead of overriding `head.liquid`, so no gem-owned file is overridden. Only the about page uses Pro icons.
-- **Front matter options kept from the old site**: `selected_papers: true`, `social: true`, `announcements.enabled: true` (limit 5), `latest_posts.enabled: false`. The news and selected papers sections show **al-folio demo content until `_news/` and `papers.bib` are migrated**.
+- **Front matter options kept from the old site**: `selected_papers: true`, `social: true`, `announcements.enabled: true` (limit 5), `latest_posts.enabled: false`. Since news and publications were migrated (see below), both sections show your own content.
 
 ### Publications, 2026-11-29
 
@@ -149,6 +159,68 @@ All 5 news items from the old site are ported. They show on the about page (limi
 - Wording: "Checkout" → "Check out", "presented to the CFIA" → "presented to the Canadian Food Inspection Agency (CFIA)", and the journal name is now in italics.
 - **To add news**: create `_news/announcement_N.md` with the same front matter (`date`, `inline: true`) and a one-line body.
 
+### Awards & recognitions (`_pages/recognitions.md`), 2026-11-29
+
+The placeholder was replaced with a redesigned page. Same URL (`/awards/`), same entries as the old site.
+
+- **Data-driven**: awards, certificates and memberships are lists in the page's front matter (`awards:`, `certificates:`, `memberships:`). You edit those lists, not HTML.
+- **Awards**: each row has an icon, title, organization, year (right-aligned) and pill-style link buttons. Organization names were split out of the old one-line titles.
+- **Certificates and memberships**: a responsive card grid. Each card has a sharp preview and opens the PDF. The old previews were 120px wide and blurry; new 640px previews were rendered from page 1 of each PDF with `pdftoppm`.
+- Scoped CSS in the page itself (`.rec-*` classes), using theme colours, so it works in dark mode.
+- **Fixed**: the old `/assets/...` links ignored `baseurl` (they now use `relative_url`), and the HTML used non-standard `<Strong>` tags.
+- **2026-11-29**: added **Mitacs Accelerate Research Internship** (2022–2026; partners Gardyn, Canadensys Aerospace × CSA and Ferme d'Hiver) as one entry, second in the list after the BLUE fellowship. It links to the Mitacs program page (https://www.mitacs.ca/our-programs/accelerate/).
+- **Assets**: `assets/certificates/` holds 6 PDFs, renamed to URL-friendly names (no spaces). New previews are in `assets/certificates/preview/*.jpg`.
+  - `2026-b21-blue-fellowship`, `2023-canada-ukraine-young-scientists-workshop`, `2022-hazardous-waste-management`, `2022-whmis-2015`, `2021-ivado-mila-deep-learning-school`, `2024-ieee-computer-society`
+  - Not ported: the 4 Udacity certificates, which were commented out on the old site. They're still in the old repo.
+
+### Works: projects, robots, datasets (`_projects/`), 2026-11-29
+
+**Structure:** one `_projects` collection, as on the old site. The `category` field decides which works page a card appears on:
+
+| Page | Categories |
+| --- | --- |
+| projects | research, open-source hardware, software libraries, utility software |
+| robots | robots |
+| datasets | datasets |
+
+`robots.md` and `datasets.md` each show a single card grid for their category (`works_category:` in front matter), with an empty-state message when nothing is in it yet.
+
+**Category names tidied:**
+
+- `open-source hardware system` → `open-source hardware`
+- `software library` → `software libraries`
+- `utility software packages` → `utility software`
+- `Ag-Robots` → `robots`
+
+**Entries ported:**
+
+| Category | Entries |
+| --- | --- |
+| research | HORTIS |
+| open-source hardware | Kiichigo Motion Firmware, Atmino, Nutrino |
+| software libraries | Pico Captive Connect, Pico Common Sensors |
+| utility software | CamPi Server, WIPI |
+| robots | BERR-E, Cotton Rover |
+
+**Cleanup:**
+
+- Detail pages switched from the `distill` layout to `page`. All of them had copied the full distill demo front matter (mermaid, charts, tikzjax, a demo bibliography, `.fake-img` styles) without using any of it.
+- **HORTIS**: kept the real content (overview, research objectives, documentation, contributors) and removed about 30 KB of pasted al-folio distill demo sections (footnotes, code blocks, mermaid, leaflet, charts, TikZ…). The placeholder data table (`B`/`C`/`E`/`F` cells) became a list of data types. Old internal names "CHIP&PRD"/"CHIP system" were replaced with HORTIS. Typos fixed ("aquisition", "Aknowledgement", "pHD"). Atmino and Nutrino are linked with `relative_url`. Added a sidebar table of contents.
+- **Cotton Rover**: the inline `.embed-container` styles were replaced with single `<iframe>`s.
+- **Fixed broken images**: Atmino and Nutrino pointed to `.png` files, but the images are `.jpg`.
+- **GitHub icons**: added `github:` to the 5 entries whose repos are public. Atmino and Nutrino repos are private, so they have no link.
+- **Placeholders**: Atmino, Nutrino and BERR-E still have placeholder bodies, and their one-line descriptions are written from their titles. Write real ones when ready.
+- Not ported: `3_project.md` and `distill_template.md` (demos).
+- `_projects/_template.md`: **new** copy-and-fill template.
+- The 9 demo projects (`1_project.md`–`9_project.md`) were overwritten with `published: false` stubs, so they no longer appear on the site. Delete the stubs by hand.
+- **Images** (`assets/img/`):
+  - `Atmino.jpg`, `Nutrino.jpg`, `berre.png`, `cottonRover.png`, `pico.png`, `rpi_logo.png` and `wipi_portal_preview.png` copied as they were.
+  - `HORTIS.gif` and `motion.gif` were re-encoded at 320px wide with ffmpeg (128-colour palette), as **full frames** (`-gifflags -offsetting-transdiff`).
+    - **Why full frames:** with `imagemagick.enabled`, the theme turns card images into responsive `.webp` files (`convert in.gif … out.webp`, without `-coalesce`). GIFs that store only the changed pixels per frame come out of that conversion as speckled, broken frames. That broke the HORTIS card, and left a small glitch in Kiichigo's.
+    - Sizes: HORTIS 7.5 MB → 6.5 MB, motion 3.5 MB → 2.8 MB. Browsers load the much smaller `.webp` versions; the GIF is only a fallback.
+    - **For future GIF card images:** re-encode with `ffmpeg -i in.gif -vf "scale=320:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse" -gifflags -offsetting-transdiff out.gif`.
+    - `publication_preview/01.gif` was left as the original. The publications page shows it directly (`avoid_scaling`), so the conversion doesn't matter there, and a full-frame version would be 9.6 MB.
+
 ### Assets
 
 - `assets/img/pro_pic.jpg`: profile photo, copied from the old site.
@@ -156,19 +228,44 @@ All 5 news items from the old site are ported. They show on the about page (limi
 - `assets/img/slideshow/thumbs/`: new 240px-tall JPG thumbnails, taken from a middle frame for videos.
 - **2026-11-29**: `018.mp4` replaced with a new clip (`farm.mp4`, uploaded; 32 s, 6-plant reconstruction view). The upload used the MPEG-4 Part 2 codec, which Chrome and Firefox can't play, so it was re-encoded to H.264 1280×720 (17 MB down to 2.4 MB). `thumbs/018.jpg` was regenerated from the 16 s mark.
 
+## Remaining al-folio demo content
+
+This is still in the repo, and some of it is **still published on the live site**, even where it isn't linked from the nav. Delete it, or ask Claude to hide it.
+
+- **Visible on the site:**
+  - `_projects/1_project.md`–`9_project.md`: now hidden stubs (`published: false`). Delete them by hand.
+  - `_books/the_godfather.md` and `_teachings/*.md`: published at `/books/...` and `/teachings/...`. Their collections are still enabled in `_config.yml` (`collections: books, teachings`).
+  - Hidden-from-nav pages that are still reachable by URL: `cv.md` (`/cv/`, Einstein's CV), `profiles.md` (`/people/`), `repositories.md`, `teaching.md`, `books.md`, `plugins.md`.
+- **Demo data:** `_data/cv.yml` (Einstein), `_data/repositories.yml`, `_data/featured_plugins.yml`, `assets/json/resume.json`.
+- **Demo assets**, about 50 MB in total:
+  - `assets/img/1–12.jpg`, `prof_pic.jpg`, `prof_pic_color.png` (14 MB), `rhino.png`, `book_covers/`, `template_error.png`
+  - `assets/video/*.mp4` (about 27 MB), `assets/audio/*.mp3`, `assets/plotly/demo.html` (4 MB)
+  - `assets/rendercv/rendercv_output/Albert_Einstein_CV.pdf`, `assets/pdf/example_pdf.pdf`, `assets/jupyter/blog.ipynb`, `assets/html/relativity.html`, `assets/bibliography/2018-12-22-distill.bib`
+  - `assets/img/publication_preview/brownian-motion.gif`, `wave-mechanics.gif`
+- `_pages/about_einstein.md`: excluded from the build by the starter config, so it's harmless.
+- The 33 stub demo posts in `_posts/` (`published: false`).
+
+## Open decisions
+
+- Link previews and SEO: `serve_og_meta`, `serve_schema_org`, `og_image` (off by default).
+- `apple_touch_icon` (needs a 180×180 PNG), `protect_email`, `enable_cookie_consent`.
+- Citation auto-deploy: add a `PAT` secret and uncomment `token: ${{ secrets.PAT }}` in `.github/workflows/update-citations.yml`.
+- Paper missing from `papers.bib`: "Development of a low-cost wireless sensor network for passive in situ measurement of soil greenhouse gas emissions" (on Google Scholar, 6 citations).
+- Font Awesome Pro kit: add `localhost` to the kit's allowed domains if the Pro icons don't show during local testing.
+
 ## Pending / to do
 
 - [x] Simplify the nav bar (about, publications, talks, works ▾, awards & recognitions)
-- [ ] Decide how to organize projects / datasets / robots content (separate collections, or categories within `_projects`)
-- [x] About page
-- [x] Publications
-- [x] Talks
-- [x] Hide the 33 al-folio demo posts in `_posts/` (`published: false`)
-- [ ] Delete those 33 stub files when convenient
+- [x] Port `_config.yml` settings from the old site (structural ones pending, see *Open decisions*)
+- [x] Socials
+- [x] About page (including gallery media)
+- [x] Publications (plus venues, coauthors, citations)
+- [x] Talks (hid the 33 demo posts)
 - [x] News
-- [ ] Migrate content (projects, awards)
-- [x] Port the remaining `_config.yml` settings from the old site (structural ones still pending, see above)
-- [ ] Copy assets (images, certificates, papers, talks)
-- [ ] Remove al-folio demo content
-- [ ] Test locally with `docker compose up`
-- [ ] Rename repos: old site to `mohas95.github.io-old`, this repo to `mohas95.github.io`, and clear `baseurl`
+- [x] Awards & recognitions
+- [x] Projects, datasets, robots (single `_projects` collection with categories)
+- [ ] Write real content for Atmino, Nutrino and BERR-E
+- [ ] Run the overrides audit once and commit `.al-folio-overrides.yml`
+- [ ] Remove the remaining demo content (see above)
+- [ ] Test locally with `docker compose up`, and commit on the `migrate` branch
+- [ ] Rename repos: old site to `mohas95.github.io-old` (disable its Pages), this repo to `mohas95.github.io`, then clear `baseurl` in `_config.yml`
