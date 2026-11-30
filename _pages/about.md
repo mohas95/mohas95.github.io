@@ -31,7 +31,6 @@ gallery:
   - file: 018.mp4
   - file: 017.mp4
   - file: 016.mp4
-  # - file: 001.jpg
   - file: 014.mp4
   - file: 002.jpg
   - file: 003.jpg
