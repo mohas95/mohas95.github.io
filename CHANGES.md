@@ -4,19 +4,19 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 
 ## Baseline
 
-| Item | Value |
-| --- | --- |
-| Created from | al-folio template ("Use this template"), 2026-11-29 |
-| Upstream commit | `alshedivat/al-folio@e5f84cc` (main, 2026-11-23) |
-| This repo's initial commit | `914d522` |
-| `al_folio_core` pin | `1.0.15` (see `Gemfile` for all plugin pins) |
-| Previous site | `mohas95/mohas95.github.io` (al-folio v0.x, around v0.13.4), kept as a backup |
+| Item                       | Value                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| Created from               | al-folio template ("Use this template"), 2026-11-29                           |
+| Upstream commit            | `alshedivat/al-folio@e5f84cc` (main, 2026-11-23)                              |
+| This repo's initial commit | `914d522`                                                                     |
+| `al_folio_core` pin        | `1.0.15` (see `Gemfile` for all plugin pins)                                  |
+| Previous site              | `mohas95/mohas95.github.io` (al-folio v0.x, around v0.13.4), kept as a backup |
 
 ## How to use this file
 
 - Add an entry whenever you change a **starter file**: `_config.yml`, `Gemfile`, `.github/workflows/*`, `docker-compose*.yml`, `Dockerfile`, `bin/*`.
 - Add an entry whenever you add a **local override** of a gem-owned file (`_includes/`, `_layouts/`, `_sass/`). Also run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml`.
-- Content changes (posts, projects, news, papers) don't need entries, because those files are always yours. The migration is recorded under *Content migrated* for reference.
+- Content changes (posts, projects, news, papers) don't need entries, because those files are always yours. The migration is recorded under _Content migrated_ for reference.
 - When updating from upstream, files listed under **Starter files changed** need a manual merge. Every other starter file can take the upstream version as is.
 
 ---
@@ -26,7 +26,7 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 ### `.github/workflows/deploy.yml`
 
 - **2026-11-29** (`bd15f40`): changed `ruby-version: "3.3.5"` to `"3.3"`. GitHub's `ubuntu-26.04` runner only provides the latest patch of each Ruby series, so the deploy job failed with 3.3.5.
-  - *On upstream update:* keep `"3.3"`, or a newer series if upstream moves on. Don't go back to an exact patch version.
+  - _On upstream update:_ keep `"3.3"`, or a newer series if upstream moves on. Don't go back to an exact patch version.
 
 ### `_config.yml`
 
@@ -72,10 +72,10 @@ These are starter example pages that have been changed. On an upstream update, k
   - **2026-11-29**: `blog.md` (talks page): the tag, category and year links in the page body now point to `/lectures/...` instead of `/blog/...`, to match the permalink change.
   - `dropdown.md`: became the **works** menu: `title: works`, `nav_order: 3`, children projects (`/projects/`), datasets (`/datasets/`), robots (`/robots/`), separated by dividers.
   - `projects.md`: `nav: false` (now only reachable through the works menu)
-  - `datasets.md`: **new** page at `/datasets/`, `nav: false`. It lists `_projects` entries with `category: datasets` (see *Works*).
-  - `robots.md`: **new** page at `/robots/`, `nav: false`. It lists `_projects` entries with `category: robots` (see *Works*).
+  - `datasets.md`: **new** page at `/datasets/`, `nav: false`. It lists `_projects` entries with `category: datasets` (see _Works_).
+  - `robots.md`: **new** page at `/robots/`, `nav: false`. It lists `_projects` entries with `category: robots` (see _Works_).
   - **2026-11-29**: `projects.md`: `display_categories: [research, open-source hardware, software libraries, utility software]`, and the old description restored. The body is the upstream v1 template.
-  - `recognitions.md`: placeholder at first, now the full page (see *Content migrated*) **awards & recognitions** at `/awards/`, `nav: true`, `nav_order: 4`. It uses the same filename and URL as the old site, so old links keep working.
+  - `recognitions.md`: placeholder at first, now the full page (see _Content migrated_) **awards & recognitions** at `/awards/`, `nav: true`, `nav_order: 4`. It uses the same filename and URL as the old site, so old links keep working.
   - Hidden from the nav (`nav: false`), files kept for now: `cv.md`, `profiles.md` (people), `repositories.md`, `teaching.md`. `books.md` and `plugins.md` were already hidden.
 
 ## Data files (`_data/`)
@@ -183,11 +183,11 @@ The placeholder was replaced with a redesigned page. Same URL (`/awards/`), same
 
 **Structure:** one `_projects` collection, as on the old site. The `category` field decides which works page a card appears on:
 
-| Page | Categories |
-| --- | --- |
+| Page     | Categories                                                           |
+| -------- | -------------------------------------------------------------------- |
 | projects | research, open-source hardware, software libraries, utility software |
-| robots | robots |
-| datasets | datasets |
+| robots   | robots                                                               |
+| datasets | datasets                                                             |
 
 `robots.md` and `datasets.md` each show a single card grid for their category (`works_category:` in front matter), with an empty-state message when nothing is in it yet.
 
@@ -200,13 +200,13 @@ The placeholder was replaced with a redesigned page. Same URL (`/awards/`), same
 
 **Entries ported:**
 
-| Category | Entries |
-| --- | --- |
-| research | HORTIS |
+| Category             | Entries                                   |
+| -------------------- | ----------------------------------------- |
+| research             | HORTIS                                    |
 | open-source hardware | Kiichigo Motion Firmware, Atmino, Nutrino |
-| software libraries | Pico Captive Connect, Pico Common Sensors |
-| utility software | CamPi Server, WIPI |
-| robots | BERR-E, Cotton Rover |
+| software libraries   | Pico Captive Connect, Pico Common Sensors |
+| utility software     | CamPi Server, WIPI                        |
+| robots               | BERR-E, Cotton Rover                      |
 
 **Cleanup:**
 
@@ -261,7 +261,7 @@ This is still in the repo, and some of it is **still published on the live site*
 ## Pending / to do
 
 - [x] Simplify the nav bar (about, publications, talks, works ▾, awards & recognitions)
-- [x] Port `_config.yml` settings from the old site (structural ones pending, see *Open decisions*)
+- [x] Port `_config.yml` settings from the old site (structural ones pending, see _Open decisions_)
 - [x] Socials
 - [x] About page (including gallery media)
 - [x] Publications (plus venues, coauthors, citations)
