@@ -1,9 +1,32 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+# Badge shown next to each publication, keyed by the bibtex `abbr` field.
+# url: where the badge links; color: badge background.
 
-"PhysRev":
-  url: https://journals.aps.org/
+"PLANT PHENOMICS":
+  url: https://www.sciencedirect.com/journal/plant-phenomics
+  color: "#2e7d32"
 
-"Vision":
-  color: "#009f36"
+"ESWA":
+  url: https://www.sciencedirect.com/journal/expert-systems-with-applications
+  color: "#e9711c"
+
+"IAPR":
+  url: https://iapr.org/
+  color: "#4b2a91"
+
+"ECPA":
+  color: "#00796b"
+
+"ICPA":
+  url: https://www.ispag.org/ICPA
+  color: "#00838f"
+
+"CSBE":
+  url: https://csbe-scgab.ca/
+  color: "#6d4c41"
+
+"ASABE":
+  url: https://www.asabe.org/
+  color: "#1565c0"
+
+"PREPRINT":
+  color: "#B31B1B"
