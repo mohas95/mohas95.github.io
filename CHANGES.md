@@ -56,6 +56,12 @@ This file lists every way this site differs from the upstream [al-folio](https:/
   - `display_tags`: `simulation, computer-vision, robotics, electronics, perspectives, 5-minutes-or-less`, and `display_categories`: `talks, seminar, course-lecture, full-course`. All lowercase now, to match the posts. The old site mixed `Talks`/`talks` and `Course-lecture`/`course-lecture`, so some category links didn't match their posts. Removed `conference-presentation`, which no post used.
   - **Not ported yet** (waiting on decisions): the `datasets`/`robotfleet` collections and the old `exclude` entries for hidden pages.
 
+- **2026-11-29**: turned on v1 features.
+  - **Link previews and SEO:** `serve_og_meta: true` and `serve_schema_org: true` add Open Graph/Twitter card tags and Schema.org data. `og_image: /assets/img/og-image.jpg` points to a **new** 1200×630 preview card (photo, name, title, focus, URL in the theme colour), generated with Pillow.
+  - `keywords`: replaced the template's "jekyll, jekyll-theme, …" with research keywords.
+  - **Email protection:** `protect_email: true` (`al_email_protect`). Addresses are split at build time, so the HTML has no `user@host` or `mailto:`, and clicking an address copies it.
+  - **Cookie consent:** `enable_cookie_consent: true` (`al_cookie`) adds a GDPR consent banner. Google Analytics only loads after a visitor accepts analytics cookies, so analytics will count fewer visits than before.
+
 ## Navigation and pages (`_pages/`)
 
 These are starter example pages that have been changed. On an upstream update, keep your versions. Only pull in upstream changes to a page's body if you want new features.
@@ -247,8 +253,7 @@ This is still in the repo, and some of it is **still published on the live site*
 
 ## Open decisions
 
-- Link previews and SEO: `serve_og_meta`, `serve_schema_org`, `og_image` (off by default).
-- `apple_touch_icon` (needs a 180×180 PNG), `protect_email`, `enable_cookie_consent`.
+- `apple_touch_icon` (needs a 180×180 PNG).
 - Citation auto-deploy: add a `PAT` secret and uncomment `token: ${{ secrets.PAT }}` in `.github/workflows/update-citations.yml`.
 - Paper missing from `papers.bib`: "Development of a low-cost wireless sensor network for passive in situ measurement of soil greenhouse gas emissions" (on Google Scholar, 6 citations).
 - Font Awesome Pro kit: add `localhost` to the kit's allowed domains if the Pro icons don't show during local testing.
