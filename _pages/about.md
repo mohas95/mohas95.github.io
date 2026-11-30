@@ -31,9 +31,9 @@ gallery:
   - file: 018.mp4
   - file: 017.mp4
   - file: 016.mp4
-  - file: 001.jpg
-  - file: 002.jpg
+  # - file: 001.jpg
   - file: 014.mp4
+  - file: 002.jpg
   - file: 003.jpg
   - file: 004.jpg
   - file: 005.jpg
@@ -100,7 +100,7 @@ I am currently a Ph.D. candidate in the Department of Bioresource Engineering at
 
 {% if page.gallery %}
 
-<h4 class="about-heading ag-heading">Gallery</h4>
+<h4 class="about-heading ag-heading">Gallery of some of my highlighted works!</h4>
 
 <div class="about-gallery" id="about-gallery">
   <div class="ag-stage">
