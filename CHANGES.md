@@ -4,13 +4,13 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 
 ## Baseline
 
-| Item                       | Value                                                                             |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| Created from               | al-folio template ("Use this template"), 2026-11-29                               |
-| Upstream commit            | `alshedivat/al-folio@e5f84cc` (main, 2026-11-23)                                  |
-| This repo's initial commit | `914d522`                                                                         |
-| `al_folio_core` pin        | `1.0.15` (see `Gemfile` for all plugin pins)                                      |
-| Previous site              | `mohas95/mohas95.github.io-old` (al-folio v0.x, around v0.13.4), kept as a backup |
+| Item                       | Value                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| Created from               | al-folio template ("Use this template"), 2026-11-29                                |
+| Upstream commit            | `alshedivat/al-folio@e5f84cc` (main, 2026-11-23)                                   |
+| This repo's initial commit | `914d522`                                                                          |
+| `al_folio_core` pin        | `1.0.15` (see `Gemfile` for all plugin pins)                                       |
+| Previous site              | `mohas95/mohas95.github.io-old` (al-folio v0.x, ~v0.13.4), private archived backup |
 
 ## How to use this file
 
@@ -114,6 +114,9 @@ Changes made in the GitHub web UI. No files changed, so there's nothing to merge
   needs a `LIGHTHOUSE_BADGER_TOKEN`, so it failed after every Pages build. Check scores manually with PageSpeed Insights instead.
 - **2026-11-29**: disabled the **Update TOCs** workflow. It regenerates TOCs in al-folio's own docs, and on this repo it only reformatted
   `CHANGES.md` and auto-committed to `main`, which caused rejected pushes.
+- **2026-11-29**: the old site's repo `mohas95.github.io-old` was made **private** and **archived** (read-only backup). On a free GitHub
+  plan, private repos can't serve GitHub Pages, so the old copy at `https://mohas95.github.io/mohas95.github.io-old/` should stop being
+  published. Confirmed on 2026-11-29: the old URL no longer serves the site.
 - Still enabled, and expected to show results: **Deploy**, **Update Google Scholar Citations**, **Prettier** (fails if files aren't
   Prettier-formatted, but doesn't block deploys), **axe** (accessibility), **CodeQL**, **upgrade-check**.
 
@@ -299,4 +302,5 @@ This is still in the repo, and some of it is **still published on the live site*
 - [ ] Remove the remaining demo content (see above)
 - [x] Test locally, commit and push
 - [x] Rename repos (old site to `mohas95.github.io-old`, this repo to `mohas95.github.io`) and clear `baseurl`; live since 2026-11-29 (`7efc3c2`)
-- [ ] Turn off GitHub Pages on `mohas95.github.io-old`: it still publishes the old site at `https://mohas95.github.io/mohas95.github.io-old/`
+- [x] Old repo `mohas95.github.io-old` made private and archived; the old URL no longer serves the site
+- [x] Local folder renamed to `~/repo/mohas95.github.io`, and the remote set to `git@github.com:mohas95/mohas95.github.io.git`
