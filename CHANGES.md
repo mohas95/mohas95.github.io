@@ -286,6 +286,23 @@ built from the paper PDF (arXiv 2405.14796v3) and the [GitHub repo](https://gith
     arXiv v1 says 4.26%). Replace it with the journal abstract.
 - `_data/venues.yml`: added a `COMPAG` badge that links to the journal.
 
+### Project pages: Nutrino, Atmino, campi server, 2026-12-09
+
+Written from each project's GitHub README (repos cloned on 2026-12-09). Each page has an overview, hardware or features, data format,
+getting-started steps and a link to the full README.
+
+- `_projects/Nutrino.md`: replaced the placeholder with a full page: sensors and pins, MQTT topics and an example reading, the
+  calibration procedure, and build/setup steps. Added `github:` (the repo is now public) and a sidebar TOC. The description now says what
+  it measures.
+  - **New assets** in `assets/img/projects/nutrino/`: `circuit.jpg` (the v1.1 schematic, rendered from the repo's PDF with `pdftoppm`)
+    and `pcb.jpg` (top layer of the v1.1 PCB PDF). Each links to its PDF on GitHub.
+- `_projects/Atmino.md`: same for Atmino: sensors and pins (SHT35, K30, PAR), the K30 power note, MQTT output, build/setup steps,
+  `github:` and a sidebar TOC.
+- `_projects/campi_server.md` (**new**, replaces `pi_cam_server.md`): the repo was renamed `pi_cam_server` → `campi_server` and reached
+  v1.0.1. The card was a redirect to the old repo; it's now a full page at `/projects/campi/` (title "campi server") covering cameras,
+  pipelines, the data API, the publish/timelapse/monitor plugins, install steps and the roadmap. `pi_cam_server.md` was deleted; it had no
+  page URL of its own (it redirected), so no links break.
+
 ### Assets
 
 - `assets/img/pro_pic.jpg`: profile photo, copied from the old site.
@@ -330,7 +347,8 @@ This is still in the repo, and some of it is **still published on the live site*
 - [x] Awards & recognitions
 - [x] Projects, datasets, robots (single `_projects` collection with categories)
 - [x] SI-PGS research project page
-- [ ] Write real content for Atmino, Nutrino and BERR-E
+- [x] Write real content for Atmino and Nutrino (2026-12-09), and turn the CamPi card into a campi server page
+- [ ] Write real content for BERR-E
 - [ ] Run the overrides audit once and commit `.al-folio-overrides.yml`
 - [ ] Remove the remaining demo content (see above)
 - [x] Test locally, commit and push
