@@ -303,6 +303,18 @@ getting-started steps and a link to the full README.
   pipelines, the data API, the publish/timelapse/monitor plugins, install steps and the roadmap. `pi_cam_server.md` was deleted; it had no
   page URL of its own (it redirected), so no links break.
 
+### campi server page: v1.0.2 and the new docs, 2026-12-09
+
+- **2026-12-09**: `_projects/campi_server.md` updated for campi v1.0.2, after the repo's documentation was reworked. _Why:_ the page
+  linked to sections of the old README that moved, and didn't mention the new licence terms.
+  - The description and overview now lead with what campi is for (research and computer-vision rigs that run unattended), as on the new
+    README.
+  - New sections: _Use it from code_ (a `curl` and Python capture example), _Documentation_ (a table linking the new guides `INSTALL.md`,
+    `CAMERAS.md`, `API.md` plus `PIPELINES.md`, `PLUGINS.md`, `STREAMING.md` and the change log), _Contributing_ and _License_ (GPL v3
+    with the plugin exception, and the "Cite this repository" button).
+  - Features gained a _Built to run unattended_ group; the roadmap now matches the repo's (login first, then hardware encoding).
+  - Same URL (`/projects/campi/`), card image and category, so nothing else on the site changes.
+
 ### Assets
 
 - `assets/img/pro_pic.jpg`: profile photo, copied from the old site.
