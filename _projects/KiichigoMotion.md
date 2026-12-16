@@ -6,5 +6,5 @@ img: assets/img/motion.gif
 redirect: https://mohas95.github.io/kiichigoMotion/
 github: https://github.com/mohas95/kiichigoMotion
 importance: 1
-category: open-source hardware
+category: software libraries
 ---
