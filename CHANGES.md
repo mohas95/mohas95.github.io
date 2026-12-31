@@ -29,6 +29,11 @@ This file lists every way this site differs from the upstream [al-folio](https:/
 - **2026-11-29** (`bd15f40`): changed `ruby-version: "3.3.5"` to `"3.3"`. GitHub's `ubuntu-26.04` runner only provides the latest patch of each Ruby series, so the deploy job failed with 3.3.5.
   - _On upstream update:_ keep `"3.3"`, or a newer series if upstream moves on. Don't go back to an exact patch version.
 
+### Other workflows with an exact Ruby version
+
+- **2026-12-30**: changed `ruby-version` to `"3.3"` in `upgrade-check.yml`, `unit-tests.yml`, `visual-regression.yml` and `copilot-setup-steps.yml` (were `"3.3.5"`), and in `axe.yml` and `broken-links-site.yml` (were `"3.2.2"`). Same cause as `deploy.yml`: `upgrade-check` failed at _Setup Ruby_ because `ubuntu-26.04` doesn't provide 3.3.5. All workflows now use the same Ruby series.
+  - _On upstream update:_ keep `"3.3"`, or a newer series if upstream moves on. Don't go back to an exact patch version.
+
 ### `AGENTS.md`
 
 - **2026-11-29**: added a short "Site note" block under the title. It says this is a personal site, sends agents to `SITE_AGENTS.md`, and
