@@ -91,6 +91,13 @@
                           href="{% if child.permalink contains '://' %}{{ child.permalink }}{% else %}{{ child.permalink | relative_url }}{% endif %}"
                         >
                           {{- child.title -}}
+                          {%- if child.live %}
+                            <i
+                              class="fa-solid fa-circle fa-fade"
+                              style="color: {% if page.title == child.title %}#fff{% else %}#e0001b{% endif %}; font-size: 0.5em; vertical-align: middle"
+                              aria-hidden="true"
+                            ></i>
+                          {%- endif -%}
                         </a>
                       {% endif %}
                     {% endfor %}

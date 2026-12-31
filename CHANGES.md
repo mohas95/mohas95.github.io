@@ -85,6 +85,9 @@ These are starter example pages that have been changed. On an upstream update, k
   - **2026-11-29**: `projects.md`: `display_categories: [research, open-source hardware, software libraries, utility software]`, and the old description restored. The body is the upstream v1 template.
   - `recognitions.md`: placeholder at first, now the full page (see _Content migrated_) **awards & recognitions** at `/awards/`, `nav: true`, `nav_order: 4`. It uses the same filename and URL as the old site, so old links keep working.
   - Hidden from the nav (`nav: false`), files kept for now: `cv.md`, `profiles.md` (people), `repositories.md`, `teaching.md`. `books.md` and `plugins.md` were already hidden.
+- **2026-12-30**: added **Live Grows** to the works menu, to list YouTube live streams of the grows.
+  - `live_grows.md`: **new** page at `/live-grows/`, `nav: false`. Streams are the `streams:` list in its front matter (newest first). Set `live: false` when a stream ends, to remove its LIVE badge. Scoped CSS (`.live-grow*`) in the page.
+  - `dropdown.md`: new `Live Grows` child after robots. Its `live: true` turns on the red dot, which `_includes/header.liquid` draws (see _Local overrides_).
 
 ## Data files (`_data/`)
 
@@ -127,10 +130,13 @@ These files shadow the same path in a gem, so your copy wins. **After every `bun
 ### `_includes/header.liquid` (from `al_folio_core` 1.0.15)
 
 - **2026-11-29**: removed the "ctrl k" text from the search button in the nav bar, keeping only the magnifying-glass icon. The `Ctrl+K` shortcut still works.
-  - The only change from upstream, on one line:
+  - On one line:
     `<span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>` → `<span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></span>`
   - Your old v0 site had made the same change.
   - **To do**: run `bundle exec al-folio upgrade overrides audit` once (inside Docker: `docker compose run --rm jekyll bundle exec al-folio upgrade overrides audit`) and commit the `.al-folio-overrides.yml` it creates.
+- **2026-12-30**: a works-menu entry with `live: true` in `_pages/dropdown.md` now gets a pulsing red dot after its title (used by Live Grows). The dot is white while you're on that page, because red doesn't show on the highlight colour.
+  - Added an `{% if child.live %}` block with a Font Awesome circle icon, right after `{{- child.title -}}` in the dropdown loop.
+  - _On upstream update:_ copy the new `header.liquid`, then re-apply this block and the search button change above.
 
 ## Content migrated from the old site
 

@@ -13,4 +13,8 @@ children:
   - title: divider
   - title: robots
     permalink: /robots/
+  - title: divider
+  - title: Live Grows
+    permalink: /live-grows/
+    live: true # shows the red dot in the menu
 ---
