@@ -93,6 +93,7 @@ These are starter example pages that have been changed. On an upstream update, k
 - **2026-12-30**: added **Live Grows** to the works menu, to list YouTube live streams of the grows.
   - `live_grows.md`: **new** page at `/live-grows/`, `nav: false`. Streams are the `streams:` list in its front matter (newest first). Set `live: false` when a stream ends, to remove its LIVE badge. Scoped CSS (`.live-grow*`) in the page.
   - `dropdown.md`: new `Live Grows` child after robots. Its `live: true` turns on the red dot, which `_includes/header.liquid` draws (see _Local overrides_).
+- **2026-12-30**: `profiles.md` (`/people/`): set `published: false`. It's an al-folio demo page whose photo (`assets/img/prof_pic.jpg`) was already deleted, and its broken image links failed the _Check for broken links on site_ workflow. To use the page, replace the demo profiles and remove that line.
 
 ## Data files (`_data/`)
 
@@ -340,7 +341,7 @@ This is still in the repo, and some of it is **still published on the live site*
 - **Visible on the site:**
   - `_projects/1_project.md`–`9_project.md`: now hidden stubs (`published: false`). Delete them by hand.
   - `_books/the_godfather.md` and `_teachings/*.md`: published at `/books/...` and `/teachings/...`. Their collections are still enabled in `_config.yml` (`collections: books, teachings`).
-  - Hidden-from-nav pages that are still reachable by URL: `cv.md` (`/cv/`, Einstein's CV), `profiles.md` (`/people/`), `repositories.md`, `teaching.md`, `books.md`, `plugins.md`.
+  - Hidden-from-nav pages that are still reachable by URL: `cv.md` (`/cv/`, Einstein's CV), `repositories.md`, `teaching.md`, `books.md`, `plugins.md`. (`profiles.md` is hidden since 2026-12-30.)
 - **Demo data:** `_data/cv.yml` (Einstein), `_data/repositories.yml`, `_data/featured_plugins.yml`, `assets/json/resume.json`.
 - **Demo assets**, about 50 MB in total:
   - `assets/img/1–12.jpg`, `prof_pic.jpg`, `prof_pic_color.png` (14 MB), `rhino.png`, `book_covers/`, `template_error.png`

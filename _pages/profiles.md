@@ -2,6 +2,7 @@
 layout: profiles
 permalink: /people/
 title: people
+published: false # al-folio demo page, hidden from the site
 description: members of the lab or group
 nav: false
 nav_order: 7
